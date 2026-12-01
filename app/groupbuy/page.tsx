@@ -9,7 +9,9 @@ export const metadata = { title: "공동구매 | 엔제이리테일" };
 
 export default function GroupBuyPage() {
   const url = process.env.MARKET_URL;
-  if (url && /^https:\/\//.test(url)) redirect(url);
+  // 운영은 https만, 로컬 개발에서는 http://localhost 몰도 허용
+  const allowed = /^https:\/\//.test(url ?? "") || (process.env.NODE_ENV !== "production" && /^http:\/\/localhost(:\d+)?/.test(url ?? ""));
+  if (url && allowed) redirect(url);
 
   return (
     <>
