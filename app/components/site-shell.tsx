@@ -9,6 +9,7 @@ export const navItems = [
   { href: "/board", label: "게시판" },
   { href: "/agency", label: "대행 신청" },
   { href: "/shop", label: "취급 품목" },
+  { href: "/groupbuy", label: "공동구매" },
 ];
 
 export function CTAButton({ href, text, variant = "primary" }: { href: string; text: string; variant?: "primary" | "secondary" | "brand" }) {
