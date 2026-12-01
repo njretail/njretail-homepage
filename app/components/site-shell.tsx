@@ -111,7 +111,7 @@ export function Footer() {
         <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm text-slate-600">
           <li>대표자: 이수영</li>
           <li>사업자등록번호: 571-81-03959</li>
-          <li>전화: 010-7650-9600</li>
+          <li>전화: 1522-1750</li>
           <li>이메일: njretail@njgroup.co.kr</li>
           <li className="col-span-2">주소: 서울시 성북구 장월로1길 80 1층</li>
         </ul>

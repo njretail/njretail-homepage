@@ -344,8 +344,8 @@ export default function HomePage() {
                 <p className="text-xl font-bold leading-7 text-slate-900 sm:text-2xl">
                   창업 고민, 혼자 하지 마세요. 엔제이리테일이 함께 하겠습니다.
                 </p>
-                <a href="tel:010-7650-9600" className="mt-1.5 block text-3xl font-bold sm:text-4xl" style={{ color: PINK }}>
-                  010-7650-9600
+                <a href="tel:15221750" className="mt-1.5 block text-3xl font-bold sm:text-4xl" style={{ color: PINK }}>
+                  1522-1750
                 </a>
               </div>
             </div>
