@@ -25,6 +25,19 @@ export default function AdminLoginPage() {
           />
         </label>
 
+        <label className="mt-4 block text-sm">
+          <span className="font-medium text-slate-700">인증 앱 번호 6자리</span>
+          <input
+            name="code"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={6}
+            required
+            placeholder="Google OTP 앱의 번호"
+            className="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-center tracking-[0.3em] text-slate-900 outline-none focus:border-[#C8075F]"
+          />
+        </label>
+
         {state.error && <p className="mt-3 text-sm text-red-500">{state.error}</p>}
 
         <button

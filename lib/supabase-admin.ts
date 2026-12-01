@@ -1,3 +1,4 @@
+import "server-only";
 import { createClient } from "@supabase/supabase-js";
 
 // 서비스 롤 키는 RLS를 우회하는 관리자 권한 키다 — 반드시 서버 코드(서버 액션/API

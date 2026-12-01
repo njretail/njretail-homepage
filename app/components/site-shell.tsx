@@ -1,7 +1,12 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
-export const navItems = [
+// 공동구매몰(다모아마켓)은 별도 사이트라 새 탭으로 연다. 운영 주소가 정해지면 NEXT_PUBLIC_MARKET_URL만 바꾸면 된다.
+const MARKET_URL = process.env.NEXT_PUBLIC_MARKET_URL || "https://damoa-market-demo.vercel.app";
+
+type NavItem = { href: string; label: string; external?: boolean };
+
+export const navItems: NavItem[] = [
   { href: "/", label: "메인" },
   { href: "/about", label: "기업소개" },
   { href: "/service", label: "창업지원" },
@@ -9,7 +14,23 @@ export const navItems = [
   { href: "/board", label: "게시판" },
   { href: "/agency", label: "대행 신청" },
   { href: "/shop", label: "취급 품목" },
+  { href: MARKET_URL, label: "공동구매", external: true },
 ];
+
+function NavLink({ item, className }: { item: NavItem; className: string }) {
+  if (item.external) {
+    return (
+      <a href={item.href} target="_blank" rel="noopener noreferrer" className={className.replace("text-slate-700", "text-[#C8075F]")}>
+        {item.label}
+      </a>
+    );
+  }
+  return (
+    <Link href={item.href} className={className}>
+      {item.label}
+    </Link>
+  );
+}
 
 export function CTAButton({ href, text, variant = "primary" }: { href: string; text: string; variant?: "primary" | "secondary" | "brand" }) {
   const shared = "inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-base font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8075F] focus-visible:ring-offset-2";
@@ -57,13 +78,7 @@ export function Header() {
 
         <nav className="hidden items-center gap-8 lg:flex">
           {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-base font-semibold text-slate-700 transition hover:text-slate-900"
-            >
-              {item.label}
-            </Link>
+            <NavLink key={item.href} item={item} className="text-base font-semibold text-slate-700 transition hover:text-slate-900" />
           ))}
         </nav>
 
@@ -81,9 +96,7 @@ export function Header() {
           <div className="absolute left-0 top-14 w-56 rounded-xl border border-slate-200 bg-white p-3 shadow-lg">
             <div className="flex flex-col gap-2">
               {navItems.map((item) => (
-                <Link key={item.href} href={item.href} className="rounded-lg px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">
-                  {item.label}
-                </Link>
+                <NavLink key={item.href} item={item} className="rounded-lg px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50" />
               ))}
               <div className="pt-2">
                 <CTAButton href="/contact" text="무료 상담 신청" variant="brand" />
